@@ -21,34 +21,30 @@ My current focus is **legged locomotion** and **Vision-Language-Action (VLA) mod
 
 ## Education
 
-**[University Name]**, B.S. in [Major] · [Future Automotive & Robotics Track] <span style="float:right">[2022.03 – Present]</span>
-- GPA: [x.xx / 4.5]
-- Relevant coursework: Reinforcement Learning, Deep Learning, Robotics (Dynamics, Mobile Robots), [Embedded Systems], [Control Engineering]
+**Kyung Hee University**, B.S. in Software Convergence · Future Automotive & Robotics Track <span style="float:right">2022.03 – 2028.02 (expected)</span>
+- GPA: 3.92 / 4.3
+- Relevant coursework: Robotics, System Dynamics, Dynamics, Circuits & Signals, Reinforcement Learning, Deep Learning, Machine Learning
 
 ## Research Experience
 
-**[Lab Name], [Institution]**, Undergraduate Researcher <span style="float:right">[YYYY.MM – Present]</span>
+**[ANSUR Lab](https://ansurlab.github.io/), Korea Institute of Science and Technology (KIST)**, Undergraduate Researcher <span style="float:right">2026 – Present</span>  
+*Advanced Manipulation System & Humanoid Robotics Lab · Advisor: Dr. Sungwook Yang*
 - Researching a visually steerable VLA model that executes human- or VLM-specified spatial goals for precise bimanual tool use (cutting).
 - Built a teleoperation data pipeline with shared autonomy: a controller holds the base (waist and head) steady during fine phases while the operator handles precision manipulation, which stabilizes observations and normalizes the data distribution.
 - Working on synthetic data generation and upsampling, plus evaluation of steerability and goal accuracy.
-
-<!-- KIST 경력이 확정되면 여기에 추가:
-**Korea Institute of Science and Technology (KIST)**, Research Intern <span style="float:right">[YYYY.MM – YYYY.MM]</span>
-- ...
--->
 
 ## Projects
 
 See the [Projects](/projects/) page for details.
 
 - **Quadruped Robot (ESP32)**: Full locomotion stack on a dual-core FreeRTOS controller: gait sequencer, Raibert-heuristic foot placement, swing/stance trajectories, body kinematics, analytic IK. *(in progress)*
-- **ILLO, Multi-pet Smart Feeder**: Hardware design, PCB and firmware for an RFID-based feeder that tells pets apart, with load-cell portion control. *[Award: Excellence Prize, (competition name)]*
+- **ILLO, Multi-pet Smart Feeder**: Hardware design, PCB and firmware for an RFID-based feeder that tells pets apart, with load-cell portion control. *Excellence Prize*
 - **Vision Blackboard**: Stereo-camera 3D hand tracking with calibration, triangulation and spline-based trajectory drawing; moved the bottlenecks to C++ (pybind11).
 - **Traffic Sign Classification**: CNN layers (convolution, pooling) written from scratch in NumPy following CS231n, trained as a traffic-sign classifier.
 
 ## Honors & Awards
 
-- [Excellence Prize (우수상)], [Competition / Course name], [YYYY]: ILLO smart pet feeder
+- Excellence Prize (우수상), [Competition name], 2025: ILLO smart pet feeder
 
 ## Activities
 

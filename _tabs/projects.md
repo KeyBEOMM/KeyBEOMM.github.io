@@ -26,7 +26,7 @@ A small quadruped built from scratch, with the full locomotion pipeline running 
 
 ---
 
-## Visually Steerable VLA for Precision Bimanual Manipulation <small>· Research · In progress</small>
+## Visually Steerable VLA for Precision Bimanual Manipulation <small>· KIST ANSUR Lab · 2026 – Present</small>
 
 <!-- ![Bimanual cutting demo](/assets/img/projects/vla_cutting.gif){: w="640" } -->
 
@@ -42,7 +42,7 @@ A Vision-Language-Action model that carries out visual cutting goals, set by a p
 
 ---
 
-## ILLO: Multi-pet Smart Feeder <small>· 2025 · Team · [Excellence Prize]</small>
+## ILLO: Multi-pet Smart Feeder <small>· 2025 · Team · Excellence Prize</small>
 
 <!-- ![ILLO](/assets/img/projects/illo.png){: w="640" } -->
 
