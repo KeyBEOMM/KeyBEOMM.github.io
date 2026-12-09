@@ -10,6 +10,6 @@ stack: [ESP32, C++, PCB, RFID, Load cell]
 highlights:
   - RFID tells each pet apart
   - Load cell measures every portion
-# cover: /projects/illo-product.jpg
-# gallery: [/projects/illo-pcb.jpg, /projects/illo-inside.jpg, /projects/illo-leaflet.jpg]
+cover: /projects/illo-cover.jpg
+gallery: [/projects/illo-prototype.jpg, /projects/illo-pcb.jpg, /projects/illo-cad.jpg, /projects/illo-leaflet-1.jpg, /projects/illo-leaflet-2.jpg]
 ---

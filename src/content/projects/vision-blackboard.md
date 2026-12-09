@@ -10,5 +10,6 @@ stack: [Python, C++, OpenCV, MediaPipe, pybind11]
 highlights:
   - Stereo triangulation for 3D fingertip tracking
   - Python bottlenecks moved to C++ with pybind11
-# cover: /projects/vision-blackboard.gif
+cover: /projects/vision-blackboard-cover.jpg
+gallery: [/projects/vision-blackboard-trajectory.jpg]
 ---
