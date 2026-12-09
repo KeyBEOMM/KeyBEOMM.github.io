@@ -1,10 +1,11 @@
 ---
-title: "PlatfromIO 환경 구축"
+title: "PlatformIO 환경 구축"
 description: "Linux환경(wsl2)에서의 PlatformIO 환경 구축 및 antigravity 통합"
 author: KEYBEOMM
 date: 2026-03-20 20:44:00 +0900
-categories: [Embedded Systems, PlatfromIO]
+categories: [Embedded Systems, PlatformIO]
 tags: [PlatformIO, esp32]
+published: false
 ---
 
 # WSL2에서 PlatformIO로 ESP32 개발 환경 구축 및 업로드 
@@ -15,7 +16,7 @@ WSL2는 리눅스의 강력한 툴체인을 사용할 수 있게 해주지만, �
 
 
 ## 1. Antigravity에서 PlatformIO 설치
-1. OPen VSX registry에서 PlatfromIO의 VSIX 파일을 다운받는다. 
+1. OPen VSX registry에서 PlatformIO의 VSIX 파일을 다운받는다. 
 2. wsl2 환경 내의 원하는 경로에 VSIX 파일을 복사한다.
 3. antigravity의 extentions 메뉴에서 우측 점 세게를 누르면 "install from VSIX"를 확인할 수 있다
 4. 우분투 내 환경에서 VSIX 파일을 선택하여 설치하면 완료.

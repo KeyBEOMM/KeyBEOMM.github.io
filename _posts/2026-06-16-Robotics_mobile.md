@@ -6,6 +6,7 @@ date: 2026-06-16 00:00:00 +0900
 categories: [Robotics]
 tags: [robot, mobile robot,wheel locomotion]
 math: true
+published: false
 ---
 
 # [05/26 — Mobile Robot Kinematics] 로봇공학 강의 정리본

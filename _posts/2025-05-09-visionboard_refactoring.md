@@ -5,6 +5,7 @@ categories: [Project, Refactoring]
 tags: [refactoring, mediapipe, calibration, depth estimation, vision]
 description: 2023년에 진행했던 Vision Blackboard 프로젝트를 리팩토링 해보자!
 media_subpath:
+published: false
 ---
 ## 전 프로젝트
 stereo 비디오에 대해 비디오 속 손의 추적하여 특정 depth이상의 값을 시각화하는 프로젝트. camera에 대해 Calibration 후 비디오의 일정 프레임의 image에 대해 undistortion 하였다. 각 이미지를 python과 Mediapipe로 2D 랜드마크를 따고, 직접 삼각측량으로 깊이를 계산해서 3D 포인트를 생성하고 이를 Spline 보간으로 시각화했던 프로젝트. 하지만, 병목 현상으로 실시간성이 떨어지는 문제 생김

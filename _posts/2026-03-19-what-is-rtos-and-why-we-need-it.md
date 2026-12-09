@@ -5,6 +5,7 @@ author: KEYBEOMM
 date: 2026-03-19 03:00:00 +0900
 categories: [Embedded Systems, RTOS]
 tags: [rtos, freertos, esp32, architecture, scheduling]
+published: false
 ---
 
 본 챕터에서는 로봇 제어를 위한 Real-Time Operating System(RTOS)의 커널 동작 원리와 설계 철학을 심층적으로 다룹니다.

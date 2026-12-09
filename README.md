@@ -2,7 +2,11 @@
 
 > 할 건 해야지
 
-Personal blog of **GI-BEOM** — covering study notes, personal projects, and everyday life.
+Portfolio and blog of **Gibeom Kim (GI-BEOM)**: CV, robotics/software projects, and study notes.
+
+- `/cv/`: CV
+- `/projects/`: project portfolio
+- Blog posts are currently unpublished (`published: false`) while they are being revised.
 
 **Live:** [https://keybeomm.github.io](https://keybeomm.github.io)
 

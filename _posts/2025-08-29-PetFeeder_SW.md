@@ -5,6 +5,7 @@ categories: [Project, PetFeeder]
 tags: [Arduino, C++, Embedded]
 description: Embedded Software Programming 
 media_subpath: 
+published: false
 ---
 
 # 개발 환경 설정

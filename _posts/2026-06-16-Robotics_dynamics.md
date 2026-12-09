@@ -6,6 +6,7 @@ date: 2026-06-16 00:00:00 +0900
 categories: [Robotics]
 tags: [robot, dynamics]
 math: true
+published: false
 ---
 
 # 06/11 로봇공학 강의 정리본 — Dynamics of Robot Manipulators (로봇 매니퓰레이터 동역학)

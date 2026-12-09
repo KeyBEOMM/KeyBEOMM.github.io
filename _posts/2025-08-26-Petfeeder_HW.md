@@ -5,6 +5,7 @@ categories: [Project, PetFeeder]
 tags: [Arduino, C++, Embedded]
 description: Frist Embedded Project, Making a Pet Feeder! 
 media_subpath: 
+published: false
 ---
 
 # 필요 부품 정리

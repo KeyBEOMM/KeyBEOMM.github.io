@@ -5,6 +5,7 @@ categories: [Hit the SW, GitHub Pages]
 tags: [gitHub pages, jekyll, chirpy, velog]
 description: Creataing a GitHub pages site & Customizing it! 
 media_subpath: /assets/post/HelloBlog/
+published: false
 ---
 
 ![GitHub Page 사진](githubpage_white.png){: w="700" h="700" }{: .light }

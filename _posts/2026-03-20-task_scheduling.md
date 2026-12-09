@@ -5,6 +5,7 @@ author: KEYBEOMM
 date: 2026-03-20 03:00:00 +0900
 categories: [Embedded Systems, RTOS]
 tags: [rtos, freertos, esp32, scheduling, timing]
+published: false
 ---
 
 로봇 하드웨어 제어의 핵심은 **'정확한 주기의 반복'**입니다. 지연 시간의 편차인 Jitter를 통제하지 못하면 제어 궤적은 반드시 무너집니다. 
