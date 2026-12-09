@@ -51,9 +51,8 @@ See the [Projects](/projects/) page for details.
 
 ## Skills
 
-- **Languages**: Python, C++, C
-- **Robot Learning & Simulation**: NVIDIA Isaac Lab, Isaac Sim
-- **Robotics & Vision**: Eigen, OpenCV, MediaPipe, NumPy, pybind11
-- **Embedded**: ESP32, FreeRTOS, ESP-IDF, PlatformIO, Arduino
-- **Hardware**: Circuit design and PCB (EasyEDA), 3D printing
-- **Tools**: Git, Linux
+- **Languages**: Python, C++
+- **Robot Learning & ML**: PyTorch, Hugging Face (Transformers, Diffusers, LeRobot)
+- **Simulation**: NVIDIA Isaac Sim, Isaac Lab
+- **Hardware**: Unitree G1, Manus Gloves, VIVE Tracker
+- **Tools**: Git, Linux, SLURM
