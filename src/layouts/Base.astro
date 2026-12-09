@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = profile.intro[0] } = Astro.props;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Robotics`;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="/">{profile.name}</a>
+        <nav>
+          <a href="/#projects" class:list={{ on: path.startsWith('/projects') }}>Projects</a>
+          <a href="/blog/">Blog</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap foot muted">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span>
+        <a href="https://github.com/KeyBEOMM">GitHub</a> · <a href="https://www.linkedin.com/in/gibeom-kim-631254429/">LinkedIn</a>
+      </span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .top { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { color: var(--ink); font-weight: 650; }
+  .brand:hover { text-decoration: none; }
+  nav { display: flex; gap: 22px; font-size: 0.95rem; }
+  nav a { color: var(--muted); }
+  nav a:hover, nav a.on { color: var(--ink); text-decoration: none; }
+  main { min-height: 70vh; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; padding-top: 28px; padding-bottom: 40px; margin-top: 56px; border-top: 1px solid var(--line); }
+  .foot a { color: var(--muted); }
+</style>

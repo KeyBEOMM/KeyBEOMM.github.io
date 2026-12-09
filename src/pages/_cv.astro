@@ -1,0 +1,61 @@
+---
+// CV page, kept private for now.
+// Files whose names start with "_" are not built by Astro, so this page does not exist on the live site.
+// To publish it: rename this file to cv.astro, and add { name: 'CV', url: '/cv/' } to profile.links.
+import Base from '../layouts/Base.astro';
+import { profile, interests, skills } from '../data/profile';
+---
+<Base title="CV">
+  <article class="cv">
+    <h1>{profile.name} <span class="muted">{profile.nameLocal}</span></h1>
+    <p class="muted">kgbkelvin@naver.com · github.com/KeyBEOMM · linkedin.com/in/gibeom-kim-631254429</p>
+
+    <section class="section">
+      <h2>Education</h2>
+      <div class="row"><div><strong>Kyung Hee University</strong>, B.S. in Software Convergence<br /><span class="muted">Future Automotive &amp; Robotics Track · GPA 3.92 / 4.3</span></div><span class="when">2022.03 – 2028.02 (expected)</span></div>
+    </section>
+
+    <section class="section">
+      <h2>Research experience</h2>
+      <div class="row"><div><strong>ANSUR Lab, Korea Institute of Science and Technology (KIST)</strong><br /><span class="muted">Undergraduate Researcher · Advisor: Dr. Sungwook Yang</span></div><span class="when">2026.06 – Present</span></div>
+      <ul>
+        <li>Researching a visually steerable VLA model that executes human- or VLM-specified spatial goals for precise bimanual tool use (cutting).</li>
+        <li>Built a shared-autonomy teleoperation data pipeline: the controller holds the base steady during fine phases while the operator handles precision manipulation.</li>
+        <li>Working on synthetic data generation and upsampling, plus evaluation of steerability and goal accuracy.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Research interests</h2>
+      <ul>{interests.map((i) => <li>{i.title}: {i.detail}</li>)}</ul>
+    </section>
+
+    <section class="section">
+      <h2>Honors and awards</h2>
+      <div class="row"><div><strong>Excellence Prize (우수상)</strong>, Artful Software Competition (예술적인소프트웨어): ILLO smart pet feeder</div><span class="when">2025.10</span></div>
+    </section>
+
+    <section class="section">
+      <h2>Activities</h2>
+      <div class="row"><div><strong>HYPER</strong> (robotics and vision club), Member</div><span class="when">2022 – 2023, 2025 – 2026</span></div>
+    </section>
+
+    <section class="section">
+      <h2>Skills</h2>
+      <dl>{skills.map((s) => <><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></>)}</dl>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .cv { padding-top: 40px; }
+  h1 { font-size: 1.9rem; }
+  .row { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 8px; }
+  .when { color: var(--muted); white-space: nowrap; font-size: 0.93rem; }
+  ul { padding-left: 20px; margin: 6px 0 0; }
+  li { margin-bottom: 4px; }
+  dl { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 8px 20px; margin: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  @media (max-width: 600px) { .row { flex-direction: column; gap: 0; } dl { grid-template-columns: minmax(0, 1fr); } }
+</style>

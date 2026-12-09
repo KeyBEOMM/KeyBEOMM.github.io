@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { profile, interests, skills, news } from '../data/profile';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Base>
+  <section class="hero">
+    {profile.photo && <img class="photo" src={profile.photo} alt={profile.name} width="112" height="112" />}
+    <div>
+      <h1>{profile.name} <span class="local">{profile.nameLocal}</span></h1>
+      <p class="role">{profile.role}<br /><span class="muted">{profile.school}</span></p>
+      {profile.intro.map((p) => <p class="intro">{p}</p>)}
+      <p class="links">
+        {profile.links.map((l, i) => (
+          <>
+            {i > 0 && <span class="sep">/</span>}
+            <a href={l.url}>{l.name}</a>
+          </>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Research interests</h2>
+    <ul class="interests">
+      {interests.map((it) => (
+        <li><strong>{it.title}</strong><span class="muted">{it.detail}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Skills</h2>
+    <dl class="skills">
+      {skills.map((s) => (
+        <>
+          <dt>{s.group}</dt>
+          <dd>{s.items.join(', ')}</dd>
+        </>
+      ))}
+    </dl>
+  </section>
+
+  {news.length > 0 && (
+    <section class="section">
+      <h2>News</h2>
+      <ul class="news">
+        {news.map((n) => <li><span class="date">{n.date}</span><span>{n.text}</span></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section class="section" id="projects">
+    <h2>Projects</h2>
+    <ul class="projects">
+      {projects.map((p) => (
+        <li>
+          <a class="proj" href={`/projects/${p.id}/`}>
+            {p.data.image && <img class="thumb" src={p.data.image} alt="" loading="lazy" />}
+            <div class="pbody">
+              <p class="pmeta muted">
+                {[p.data.org, p.data.period ?? p.data.kind].filter(Boolean).join(' · ')}
+                {p.data.status && <span class="badge">{p.data.status}</span>}
+              </p>
+              <h3>{p.data.title}</h3>
+              <p class="psum">{p.data.summary}</p>
+              <ul class="chips">{p.data.stack.slice(0, 5).map((s) => <li>{s}</li>)}</ul>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; gap: 28px; align-items: flex-start; padding: 56px 0 12px; }
+  .photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex: none; }
+  h1 { font-size: 2.1rem; }
+  .local { font-size: 1.1rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .role { margin: 10px 0 18px; font-weight: 500; line-height: 1.5; }
+  .intro { margin: 0 0 10px; max-width: 64ch; }
+  .links { margin: 18px 0 0; font-weight: 500; }
+  .sep { color: var(--line); margin: 0 10px; }
+
+  .interests { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .interests { gap: 14px; }
+  .interests li { display: grid; gap: 2px; }
+
+  .skills { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 10px 20px; margin: 0; }
+  .skills dt { color: var(--muted); font-size: 0.93rem; padding-top: 1px; }
+  .skills dd { margin: 0; }
+
+  .news { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .news li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 16px; }
+  .date { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.93rem; padding-top: 1px; }
+
+  .projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .proj { display: flex; gap: 20px; padding: 18px 16px; margin: 0 -16px; border-radius: 12px; color: inherit; transition: background 0.15s; }
+  .proj:hover { background: var(--soft); text-decoration: none; }
+  .proj:hover h3 { color: var(--accent); }
+  .thumb { width: 168px; height: 112px; object-fit: cover; border-radius: 8px; flex: none; background: var(--soft); }
+  .pbody { display: grid; gap: 6px; }
+  .pmeta { margin: 0; font-size: 0.85rem; }
+  h3 { font-size: 1.08rem; transition: color 0.15s; }
+  .psum { margin: 0 0 4px; }
+
+  @media (max-width: 600px) {
+    .hero { flex-direction: column; gap: 18px; padding-top: 36px; }
+    h1 { font-size: 1.75rem; }
+    .skills, .news li { grid-template-columns: minmax(0, 1fr); }
+    .skills { gap: 2px; }
+    .skills dd { margin-bottom: 10px; }
+    .news li { gap: 0; }
+    .proj { flex-direction: column; gap: 12px; }
+    .thumb { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  }
+</style>
