@@ -5,7 +5,7 @@ kind: Personal
 period: 2026 – Present
 status: In progress
 role: "Solo: design, firmware, kinematics"
-summary: A from-scratch quadruped with its full locomotion stack on an ESP32.
+summary: "A quadruped built from scratch, with gait planning, kinematics and IK running on a dual-core ESP32 at 1 kHz. Next up is RL in Isaac Lab and sim-to-real transfer."
 stack: [C++, Eigen, ESP32, FreeRTOS]
 highlights:
   - Dual-core RTOS with a 1 kHz control loop

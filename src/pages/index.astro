@@ -40,15 +40,19 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
 
   <section class="section" id="projects">
     <h2>Projects</h2>
-    <div class="grid">
+    <ul class="rows-proj">
       {projects.map((p) => (
-        <a class="card" href={`/projects/${p.id}/`}>
-          <Media src={p.data.cover} alt={p.data.title} />
-          <h3>{p.data.title}</h3>
-          <p class="meta muted">{[p.data.org, p.data.period ?? p.data.kind].filter(Boolean).join(' · ')}</p>
-        </a>
+        <li>
+          <a class="pmedia" href={`/projects/${p.id}/`} aria-label={p.data.title}><Media src={p.data.cover} alt={p.data.title} /></a>
+          <div class="pbody">
+            <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a>{p.data.status && <span class="badge">{p.data.status}</span>}</h3>
+            <p class="kw">{p.data.stack.join(', ')}</p>
+            <p class="desc">{p.data.summary}</p>
+            <p class="meta muted">{[p.data.org, p.data.period ?? p.data.kind].filter(Boolean).join(' · ')}</p>
+          </div>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 </Base>
 
@@ -68,20 +72,26 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
   .grp { width: 11rem; flex: none; font-size: 0.93rem; padding-top: 1px; }
   .items { flex: 1; }
 
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
-  .card { color: inherit; display: block; }
-  .card:hover { text-decoration: none; }
-  .card :global(.media) { transition: transform 0.2s, box-shadow 0.2s; }
-  .card:hover :global(.media) { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1); }
-  h3 { font-size: 1rem; margin: 12px 0 2px; }
-  .card:hover h3 { color: var(--accent); }
-  .meta { margin: 0; font-size: 0.85rem; }
+  .rows-proj { list-style: none; padding: 0; margin: 0; }
+  .rows-proj li { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 26px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .rows-proj li:first-child { padding-top: 8px; }
+  .rows-proj li:last-child { border-bottom: 0; }
+  .pmedia { display: block; }
+  .pmedia :global(.media) { transition: transform 0.2s, box-shadow 0.2s; }
+  .pmedia:hover :global(.media) { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1); }
+  .pbody { display: flex; flex-direction: column; gap: 6px; }
+  h3 { font-size: 1.15rem; }
+  h3 a { color: var(--ink); }
+  h3 a:hover { color: var(--accent); }
+  .kw { margin: 0; font-size: 0.88rem; color: var(--accent); }
+  .desc { margin: 2px 0 0; }
+  .meta { margin: 2px 0 0; font-size: 0.85rem; }
 
   @media (max-width: 600px) {
     .hero { padding-top: 36px; }
     h1 { font-size: 1.75rem; }
     .rows li { flex-direction: column; gap: 0; }
     .grp { width: auto; }
-    .grid { grid-template-columns: minmax(0, 1fr); }
+    .rows-proj li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   }
 </style>

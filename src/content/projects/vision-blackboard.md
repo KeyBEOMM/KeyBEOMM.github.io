@@ -5,7 +5,7 @@ org: HYPER Club
 kind: Team project
 period: 2023, refactored 2025
 role: Team member, later led the C++ refactor
-summary: Draw in the air with your fingertip, tracked in 3D by a stereo camera.
+summary: "Tracks a fingertip in 3D with a stereo camera and draws its path in real time. I later moved the bottlenecks from Python to C++ with pybind11."
 stack: [Python, C++, OpenCV, MediaPipe, pybind11]
 highlights:
   - Stereo triangulation for 3D fingertip tracking

@@ -2,7 +2,7 @@
 title: Traffic Sign Classification
 order: 5
 kind: Course project
-summary: A CNN written from scratch in NumPy, trained on traffic signs.
+summary: "Convolution, pooling and backprop written from scratch in NumPy following CS231n, then trained to classify traffic signs."
 stack: [Python, NumPy]
 highlights:
   - Convolution, pooling and backprop with no framework

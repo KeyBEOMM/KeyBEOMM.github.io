@@ -7,7 +7,7 @@ kind: Research
 period: 2026.06 – Present
 status: In progress
 role: Teleoperation data pipeline, synthetic data, evaluation
-summary: A VLA model that cuts exactly where a person or a VLM points.
+summary: "A Vision-Language-Action model that cuts exactly where a person or a VLM points. I build the teleoperation data pipeline and the evaluation for steerability and accuracy."
 stack: [PyTorch, LeRobot, Unitree G1, Manus Gloves, VIVE Tracker]
 highlights:
   - Cuts move when the visual goal moves
