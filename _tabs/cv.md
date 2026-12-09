@@ -4,8 +4,6 @@ icon: fas fa-id-card
 order: 1
 ---
 
-<!-- TODO(GI-BEOM): [ ]로 표시된 항목을 채운 뒤 배포하세요. 확실하지 않은 줄은 지우세요. -->
-
 **Gibeom Kim (김기범)** · Undergraduate, Robotics & Software  
 [kgbkelvin@naver.com](mailto:kgbkelvin@naver.com) · [LinkedIn](https://www.linkedin.com/in/gibeom-kim-631254429/) · [GitHub](https://github.com/KeyBEOMM) · [Velog](https://velog.io/@kgbkelvin)
 <!-- · [CV PDF](/assets/cv/Gibeom_Kim_CV.pdf) -->
@@ -43,11 +41,11 @@ See the [Projects](/projects/) page for details.
 
 ## Honors & Awards
 
-- Excellence Prize (우수상), [Competition name], 2025: ILLO smart pet feeder
+- **Excellence Prize (우수상)**, Artful Software Competition (예술적인소프트웨어), 2025.10: ILLO smart pet feeder
 
 ## Activities
 
-- **HYPER** (robotics & vision club), [Member], [YYYY – YYYY]
+- **HYPER** (robotics & vision club), Member, 2022 – 2023, 2025 – 2026
 
 ## Skills
 
