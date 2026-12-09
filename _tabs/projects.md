@@ -14,11 +14,11 @@ A small quadruped built from scratch, with the full locomotion pipeline running 
 
 - **Real-time architecture**: The dual-core FreeRTOS design keeps communication (Core 0) separate from a fixed-rate locomotion loop (Core 1, 500 Hz – 1 kHz), and the two share commands through a mutex. Network latency never stalls control.
 - **Locomotion pipeline**
-  1. *Gait sequencer*: trot phase and per-leg swing/stance state, with the cycle time scaled by commanded velocity (including yaw rate)
-  2. *Foot placement*: Raibert heuristic
-  3. *Trajectory generation*: 5th-order polynomial horizontal swing with zero start/end velocity and acceleration, Bézier lift height, and linear stance motion
-  4. *Body kinematics*: roll/pitch/yaw and CoM height applied from the body-ground frame to each shoulder frame
-  5. *Analytic inverse kinematics*, then servo output
+    1. *Gait sequencer*: trot phase and per-leg swing/stance state, with the cycle time scaled by commanded velocity (including yaw rate)
+    2. *Foot placement*: Raibert heuristic
+    3. *Trajectory generation*: 5th-order polynomial horizontal swing with zero start/end velocity and acceleration, Bézier lift height, and linear stance motion
+    4. *Body kinematics*: roll/pitch/yaw and CoM height applied from the body-ground frame to each shoulder frame
+    5. *Analytic inverse kinematics*, then servo output
 - **Design fixes**: Swing start and target are latched on the stance-to-swing transition, so per-tick recomputation is gone.
 - **Next**: URDF, MuJoCo/Isaac simulation, and SAC-based gait learning with sim-to-real transfer.
 

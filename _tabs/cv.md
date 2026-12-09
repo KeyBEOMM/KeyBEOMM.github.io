@@ -20,12 +20,14 @@ My current focus is **legged locomotion** and **Vision-Language-Action (VLA) mod
 ## Education
 
 **Kyung Hee University**, B.S. in Software Convergence · Future Automotive & Robotics Track <span style="float:right">2022.03 – 2028.02 (expected)</span>
+
 - GPA: 3.92 / 4.3
 
 ## Research Experience
 
 **[ANSUR Lab](https://ansurlab.github.io/), Korea Institute of Science and Technology (KIST)**, Undergraduate Researcher <span style="float:right">2026.06 – Present</span>  
 *Advanced Manipulation System & Humanoid Robotics Lab · Advisor: Dr. Sungwook Yang*
+
 - Researching a visually steerable VLA model that executes human- or VLM-specified spatial goals for precise bimanual tool use (cutting).
 - Built a teleoperation data pipeline with shared autonomy: a controller holds the base (waist and head) steady during fine phases while the operator handles precision manipulation, which stabilizes observations and normalizes the data distribution.
 - Working on synthetic data generation and upsampling, plus evaluation of steerability and goal accuracy.
