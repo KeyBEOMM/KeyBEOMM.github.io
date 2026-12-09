@@ -26,7 +26,7 @@ A small quadruped built from scratch, with the full locomotion pipeline running 
 
 ---
 
-## Visually Steerable VLA for Precision Bimanual Manipulation <small>· KIST ANSUR Lab · 2026 – Present</small>
+## Visually Steerable VLA for Precision Bimanual Manipulation <small>· KIST ANSUR Lab · 2026.06 – Present</small>
 
 <!-- ![Bimanual cutting demo](/assets/img/projects/vla_cutting.gif){: w="640" } -->
 

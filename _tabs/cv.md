@@ -7,7 +7,7 @@ order: 1
 <!-- TODO(GI-BEOM): [ ]로 표시된 항목을 채운 뒤 배포하세요. 확실하지 않은 줄은 지우세요. -->
 
 **Gibeom Kim (김기범)** · Undergraduate, Robotics & Software  
-[kgbkelvin@naver.com](mailto:kgbkelvin@naver.com) · [GitHub](https://github.com/KeyBEOMM) · [Velog](https://velog.io/@kgbkelvin)
+[kgbkelvin@naver.com](mailto:kgbkelvin@naver.com) · [LinkedIn](https://www.linkedin.com/in/gibeom-kim-631254429/) · [GitHub](https://github.com/KeyBEOMM) · [Velog](https://velog.io/@kgbkelvin)
 <!-- · [CV PDF](/assets/cv/Gibeom_Kim_CV.pdf) -->
 
 I build robots end to end, from embedded firmware and real-time control to learning-based manipulation.
@@ -23,11 +23,10 @@ My current focus is **legged locomotion** and **Vision-Language-Action (VLA) mod
 
 **Kyung Hee University**, B.S. in Software Convergence · Future Automotive & Robotics Track <span style="float:right">2022.03 – 2028.02 (expected)</span>
 - GPA: 3.92 / 4.3
-- Relevant coursework: Robotics, System Dynamics, Dynamics, Circuits & Signals, Reinforcement Learning, Deep Learning, Machine Learning
 
 ## Research Experience
 
-**[ANSUR Lab](https://ansurlab.github.io/), Korea Institute of Science and Technology (KIST)**, Undergraduate Researcher <span style="float:right">2026 – Present</span>  
+**[ANSUR Lab](https://ansurlab.github.io/), Korea Institute of Science and Technology (KIST)**, Undergraduate Researcher <span style="float:right">2026.06 – Present</span>  
 *Advanced Manipulation System & Humanoid Robotics Lab · Advisor: Dr. Sungwook Yang*
 - Researching a visually steerable VLA model that executes human- or VLM-specified spatial goals for precise bimanual tool use (cutting).
 - Built a teleoperation data pipeline with shared autonomy: a controller holds the base (waist and head) steady during fine phases while the operator handles precision manipulation, which stabilizes observations and normalizes the data distribution.
@@ -52,8 +51,9 @@ See the [Projects](/projects/) page for details.
 
 ## Skills
 
-- **Languages**: C++, Python, C
-- **Robotics & ML**: Eigen, OpenCV, MediaPipe, NumPy, PyTorch[?], ROS 2[?], MuJoCo[?]
+- **Languages**: Python, C++, C
+- **Robot Learning & Simulation**: NVIDIA Isaac Lab, Isaac Sim
+- **Robotics & Vision**: Eigen, OpenCV, MediaPipe, NumPy, pybind11
 - **Embedded**: ESP32, FreeRTOS, ESP-IDF, PlatformIO, Arduino
-- **Hardware**: Circuit design and PCB (EasyEDA), 3D printing, [Fusion 360]
-- **Tools**: Git, Linux, pybind11
+- **Hardware**: Circuit design and PCB (EasyEDA), 3D printing
+- **Tools**: Git, Linux
