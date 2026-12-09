@@ -3,7 +3,12 @@
 // Files whose names start with "_" are not built by Astro, so this page does not exist on the live site.
 // To publish it: rename this file to cv.astro, and add { name: 'CV', url: '/cv/' } to profile.links.
 import Base from '../layouts/Base.astro';
-import { profile, interests, skills } from '../data/profile';
+import { profile, skills } from '../data/profile';
+const interests = [
+  { title: 'Robot learning for manipulation', detail: 'VLA models, imitation learning, teleoperation data' },
+  { title: 'Legged locomotion', detail: 'Gait planning, kinematics, sim-to-real reinforcement learning' },
+  { title: 'Real-time robot systems', detail: 'Embedded control, RTOS, hardware integration' },
+];
 ---
 <Base title="CV">
   <article class="cv">

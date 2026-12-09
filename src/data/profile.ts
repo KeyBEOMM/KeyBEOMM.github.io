@@ -1,28 +1,21 @@
-// Everything shown at the top of the home page lives here.
-// Edit this file to change your intro, interests, skills, links, or news.
+// Everything at the top of the home page lives here.
 
 export const profile = {
   name: 'Gibeom Kim',
   nameLocal: '김기범',
-  role: 'Undergraduate Researcher, KIST ANSUR Lab',
-  school: 'B.S. Software Convergence, Kyung Hee University',
+  tagline: 'Robot learning · Legged locomotion · Embedded control',
   photo: '', // e.g. '/profile.jpg' after putting the photo in public/
-  intro: [
-    'I build robots end to end, from embedded firmware and real-time control to learning-based manipulation.',
-    'At KIST I work on Vision-Language-Action models for precise bimanual manipulation. On my own, I am building a quadruped robot from scratch.',
-  ],
   links: [
-    { name: 'Email', url: 'mailto:kgbkelvin@naver.com', label: 'kgbkelvin@naver.com' },
+    { name: 'Email', url: 'mailto:kgbkelvin@naver.com' },
     { name: 'GitHub', url: 'https://github.com/KeyBEOMM' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/gibeom-kim-631254429/' },
     { name: 'Blog', url: '/blog/' },
   ],
 };
 
-export const interests = [
-  { title: 'Robot learning for manipulation', detail: 'VLA models, imitation learning, teleoperation data' },
-  { title: 'Legged locomotion', detail: 'Gait planning, kinematics, sim-to-real reinforcement learning' },
-  { title: 'Real-time robot systems', detail: 'Embedded control, RTOS, hardware integration' },
+export const careers = [
+  { org: 'KIST, ANSUR Lab', role: 'Undergraduate Researcher', period: '2026.06 – Present', url: 'https://ansurlab.github.io/' },
+  { org: 'Kyung Hee University', role: 'B.S. Software Convergence', period: '2022.03 – 2028.02' },
 ];
 
 export const skills = [
@@ -31,9 +24,4 @@ export const skills = [
   { group: 'Simulation', items: ['NVIDIA Isaac Sim', 'Isaac Lab'] },
   { group: 'Hardware', items: ['Unitree G1', 'Manus Gloves', 'VIVE Tracker'] },
   { group: 'Tools', items: ['Git', 'Linux', 'SLURM'] },
-];
-
-export const news = [
-  { date: '2026.06', text: 'Joined the ANSUR Lab at KIST as an undergraduate researcher.' },
-  { date: '2025.10', text: 'ILLO, our multi-pet smart feeder, won the Excellence Prize at the Artful Software Competition.' },
 ];

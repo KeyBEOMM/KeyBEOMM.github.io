@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -12,19 +13,17 @@ const d = p.data;
 ---
 <Base title={d.title} description={d.summary}>
   <article>
-    <a class="back" href="/#projects">← All projects</a>
+    <a class="back" href="/#projects">← Projects</a>
     <h1>{d.title}{d.status && <span class="badge">{d.status}</span>}</h1>
-    <p class="lead">{d.summary}</p>
+    <p class="meta muted">{[d.org, d.kind, d.period].filter(Boolean).join(' · ')}</p>
 
-    {d.video ? (
-      <div class="media video"><iframe src={d.video} title={d.title} allowfullscreen loading="lazy"></iframe></div>
-    ) : d.image ? (
-      <img class="media" src={d.image} alt={d.title} />
-    ) : null}
+    <Media src={d.video ?? d.cover} alt={d.title} class="hero" controls />
+
+    {d.highlights.length > 0 && (
+      <ul class="hl">{d.highlights.slice(0, 3).map((h) => <li>{h}</li>)}</ul>
+    )}
 
     <dl class="facts">
-      {d.period && <><dt>Period</dt><dd>{d.period}</dd></>}
-      <dt>Type</dt><dd>{[d.org, d.kind].filter(Boolean).join(' · ')}</dd>
       {d.role && <><dt>Role</dt><dd>{d.role}</dd></>}
       {d.result && <><dt>Result</dt><dd>{d.result}</dd></>}
       <dt>Stack</dt><dd><ul class="chips">{d.stack.map((s) => <li>{s}</li>)}</ul></dd>
@@ -33,30 +32,32 @@ const d = p.data;
       )}
     </dl>
 
+    {d.gallery.length > 0 && (
+      <div class="gallery">{d.gallery.map((g) => <Media src={g} alt={d.title} />)}</div>
+    )}
+
     <div class="prose"><Content /></div>
   </article>
 </Base>
 
 <style>
-  article { padding-top: 36px; }
-  .back { display: inline-block; font-size: 0.92rem; margin-bottom: 22px; }
-  h1 { font-size: 1.9rem; }
-  .lead { font-size: 1.08rem; color: var(--muted); margin: 12px 0 26px; max-width: 64ch; }
-  .media { display: block; width: 100%; border-radius: 12px; margin: 0 0 26px; background: var(--soft); }
-  .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
-  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .facts { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 10px 20px; margin: 0 0 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; }
+  article { padding-top: 32px; }
+  .back { display: inline-block; font-size: 0.92rem; margin-bottom: 18px; }
+  h1 { font-size: 1.8rem; }
+  .meta { margin: 8px 0 22px; }
+  article :global(.hero) { margin-bottom: 24px; }
+  .hl { margin: 0 0 22px; padding-left: 20px; display: grid; gap: 4px; }
+  .facts { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 10px 20px; margin: 0 0 28px; }
   .facts dt { color: var(--muted); font-size: 0.92rem; padding-top: 1px; }
   .facts dd { margin: 0; }
-  .prose :global(h2) { font-size: 1.2rem; margin: 36px 0 12px; }
-  .prose :global(p) { margin: 0 0 14px; max-width: 70ch; }
-  .prose :global(ul), .prose :global(ol) { padding-left: 22px; margin: 0 0 16px; }
-  .prose :global(li) { margin-bottom: 6px; }
-  .prose :global(code) { font-size: 0.88em; background: var(--soft); padding: 1px 6px; border-radius: 5px; }
-  .prose :global(strong) { font-weight: 600; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .prose :global(h2) { font-size: 1.1rem; margin: 28px 0 10px; }
+  .prose :global(p) { margin: 0 0 12px; max-width: 70ch; }
+  .prose :global(ul) { padding-left: 20px; }
   @media (max-width: 600px) {
-    h1 { font-size: 1.55rem; }
-    .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 16px; }
+    h1 { font-size: 1.5rem; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .facts dd { margin-bottom: 10px; }
+    .gallery { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

@@ -1,0 +1,28 @@
+---
+// Shows an image, GIF, mp4 or YouTube embed. Falls back to a quiet placeholder tile.
+interface Props { src?: string; alt: string; class?: string; controls?: boolean }
+const { src, alt, class: cls, controls = false } = Astro.props;
+const isVideo = src && /\.(mp4|webm)$/i.test(src);
+const isEmbed = src && /youtube\.com\/embed|player\.vimeo\.com/.test(src);
+---
+<div class:list={['media', cls, { empty: !src }]}>
+  {isEmbed ? (
+    <iframe src={src} title={alt} allowfullscreen loading="lazy"></iframe>
+  ) : isVideo ? (
+    controls
+      ? <video src={src} controls playsinline preload="metadata"></video>
+      : <video src={src} autoplay muted loop playsinline preload="metadata"></video>
+  ) : src ? (
+    <img src={src} alt={alt} loading="lazy" />
+  ) : (
+    <span>Photo or video goes here</span>
+  )}
+</div>
+
+<style>
+  .media { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--soft); }
+  .media img, .media video, .media iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .empty { display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center;
+    background: repeating-linear-gradient(135deg, var(--soft) 0 12px, transparent 12px 24px), var(--soft); }
+  .empty span { font-size: 0.85rem; color: var(--muted); background: var(--bg); padding: 4px 10px; border-radius: 999px; }
+</style>
