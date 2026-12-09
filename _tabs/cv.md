@@ -2,6 +2,7 @@
 title: CV
 icon: fas fa-id-card
 order: 1
+published: false
 ---
 
 **Gibeom Kim (김기범)** · Undergraduate, Robotics & Software  
