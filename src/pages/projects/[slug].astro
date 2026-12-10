@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+---
+<Base title={d.title} description={d.summary}>
+  <article>
+    <a class="back" href="/#projects">← Projects</a>
+    <h1>{d.title}{d.status && <span class="badge">{d.status}</span>}</h1>
+    <p class="meta muted">{[d.org, d.kind, d.period].filter(Boolean).join(' · ')}</p>
+
+    <Media src={d.video ?? d.cover} alt={d.title} class="hero" controls />
+
+    {d.highlights.length > 0 && (
+      <ul class="hl">{d.highlights.slice(0, 3).map((h) => <li>{h}</li>)}</ul>
+    )}
+
+    <dl class="facts">
+      {d.role && <><dt>Role</dt><dd>{d.role}</dd></>}
+      {d.result && <><dt>Result</dt><dd>{d.result}</dd></>}
+      <dt>Stack</dt><dd><ul class="chips">{d.stack.map((s) => <li>{s}</li>)}</ul></dd>
+      {d.links && d.links.length > 0 && (
+        <><dt>Links</dt><dd>{d.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url}>{l.name}</a></>)}</dd></>
+      )}
+    </dl>
+
+    {d.gallery.length > 0 && (
+      <div class="gallery">{d.gallery.map((g) => <Media src={g} alt={d.title} natural />)}</div>
+    )}
+
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  article { padding-top: 32px; }
+  .back { display: inline-block; font-size: 0.92rem; margin-bottom: 18px; }
+  h1 { font-size: 1.8rem; }
+  .meta { margin: 8px 0 22px; }
+  article :global(.hero) { margin-bottom: 24px; }
+  .hl { margin: 0 0 22px; padding-left: 20px; display: grid; gap: 4px; }
+  .facts { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 10px 20px; margin: 0 0 28px; }
+  .facts dt { color: var(--muted); font-size: 0.92rem; padding-top: 1px; }
+  .facts dd { margin: 0; }
+  .gallery { columns: 2; column-gap: 14px; margin-bottom: 28px; }
+  .gallery :global(.media) { break-inside: avoid; margin-bottom: 14px; border: 1px solid var(--line); }
+  .prose :global(h2) { font-size: 1.1rem; margin: 28px 0 10px; }
+  .prose :global(p) { margin: 0 0 12px; max-width: 70ch; }
+  .prose :global(ul) { padding-left: 20px; }
+  @media (max-width: 600px) {
+    h1 { font-size: 1.5rem; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .facts dd { margin-bottom: 10px; }
+    .gallery { columns: 1; }
+  }
+</style>

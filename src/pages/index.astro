@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+import { getCollection } from 'astro:content';
+import { profile, careers, skills } from '../data/profile';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Base>
+  <section class="hero">
+    {profile.photo && <img class="photo" src={profile.photo} alt={profile.name} width="96" height="96" />}
+    <div>
+      <h1>{profile.name} <span class="local">{profile.nameLocal}</span></h1>
+      <p class="tag">{profile.tagline}</p>
+      <p class="links">
+        {profile.links.map((l, i) => <>{i > 0 && <span class="sep">/</span>}<a href={l.url}>{l.name}</a></>)}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Careers</h2>
+    <ul class="rows">
+      {careers.map((c) => (
+        <li>
+          <span><strong>{c.url ? <a class="plain" href={c.url}>{c.org}</a> : c.org}</strong><span class="muted"> · {c.role}</span></span>
+          <span class="when">{c.period}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Skills</h2>
+    <ul class="rows">
+      {skills.map((s) => <li><span class="muted grp">{s.group}</span><span class="items">{s.items.join(', ')}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="section" id="projects">
+    <h2>Projects</h2>
+    <ul class="rows-proj">
+      {projects.map((p) => (
+        <li>
+          <a class="pmedia" href={`/projects/${p.id}/`} aria-label={p.data.title}><Media src={p.data.cover} alt={p.data.title} /></a>
+          <div class="pbody">
+            <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a>{p.data.status && <span class="badge">{p.data.status}</span>}</h3>
+            <p class="kw">{p.data.stack.join(', ')}</p>
+            <p class="desc">{p.data.summary}</p>
+            <p class="meta muted">{[p.data.org, p.data.period ?? p.data.kind].filter(Boolean).join(' · ')}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; gap: 24px; align-items: center; padding: 56px 0 8px; }
+  .photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+  h1 { font-size: 2.1rem; }
+  .local { font-size: 1.1rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .tag { margin: 8px 0 0; color: var(--muted); }
+  .links { margin: 14px 0 0; font-weight: 500; }
+  .sep { color: var(--line); margin: 0 10px; }
+
+  .rows { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .rows li { display: flex; justify-content: space-between; gap: 20px; }
+  .when { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 0.93rem; }
+  .plain { color: inherit; }
+  .grp { width: 11rem; flex: none; font-size: 0.93rem; padding-top: 1px; }
+  .items { flex: 1; }
+
+  .rows-proj { list-style: none; padding: 0; margin: 0; }
+  .rows-proj li { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 26px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .rows-proj li:first-child { padding-top: 8px; }
+  .rows-proj li:last-child { border-bottom: 0; }
+  .pmedia { display: block; }
+  .pmedia :global(.media) { transition: transform 0.2s, box-shadow 0.2s; }
+  .pmedia:hover :global(.media) { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1); }
+  .pbody { display: flex; flex-direction: column; gap: 6px; }
+  h3 { font-size: 1.15rem; }
+  h3 a { color: var(--ink); }
+  h3 a:hover { color: var(--accent); }
+  .kw { margin: 0; font-size: 0.88rem; color: var(--accent); }
+  .desc { margin: 2px 0 0; }
+  .meta { margin: 2px 0 0; font-size: 0.85rem; }
+
+  @media (max-width: 600px) {
+    .hero { padding-top: 36px; }
+    h1 { font-size: 1.75rem; }
+    .rows li { flex-direction: column; gap: 0; }
+    .grp { width: auto; }
+    .rows-proj li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  }
+</style>
