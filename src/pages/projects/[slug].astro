@@ -50,8 +50,8 @@ const d = p.data;
   .facts { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 10px 20px; margin: 0 0 28px; }
   .facts dt { color: var(--muted); font-size: 0.92rem; padding-top: 1px; }
   .facts dd { margin: 0; }
-  .gallery { columns: 2; column-gap: 14px; margin-bottom: 28px; }
-  .gallery :global(.media) { break-inside: avoid; margin-bottom: 14px; border: 1px solid var(--line); }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; margin-bottom: 28px; }
+  .gallery :global(.media) { border: 1px solid var(--line); }
   .prose :global(h2) { font-size: 1.1rem; margin: 28px 0 10px; }
   .prose :global(p) { margin: 0 0 12px; max-width: 70ch; }
   .prose :global(ul) { padding-left: 20px; }
@@ -59,6 +59,6 @@ const d = p.data;
     h1 { font-size: 1.5rem; }
     .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .facts dd { margin-bottom: 10px; }
-    .gallery { columns: 1; }
+    .gallery { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
