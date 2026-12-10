@@ -3,7 +3,7 @@
 export const profile = {
   name: 'Gibeom Kim',
   nameLocal: '김기범',
-  tagline: 'Robot learning · Legged locomotion · Embedded control',
+  tagline: 'Robot learning · Humanoid · Dexterous manipulation · Tool manipulation · Embedded control',
   photo: '', // e.g. '/profile.jpg' after putting the photo in public/
   links: [
     { name: 'Email', url: 'mailto:kgbkelvin@naver.com' },
